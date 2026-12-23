@@ -1,0 +1,14 @@
+# Firebase App Hosting settings: https://firebase.google.com/docs/app-hosting/configure
+runConfig:
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  # Created with: firebase apphosting:secrets:set STAFF_ACCESS_CODE
+  - variable: STAFF_ACCESS_CODE
+    secret: STAFF_ACCESS_CODE
+    availability:
+      - RUNTIME
