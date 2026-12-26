@@ -32,3 +32,17 @@ From the **final public address**, open **Staff desk → QR signs** and print th
 ## Records and player passes
 
 The source includes the schema and artwork. A newly created D1 database starts empty. To retain an event already in progress, arrange a private data migration before switching hosts. Keep production database exports out of Git. Guest passes and staff sessions use host-scoped cookies, so a browser on a new domain needs a new registration or a separately arranged pass transfer. Changing only the hosting provider behind the same hostname preserves that cookie scope.
+
+## The 67 Challenge
+
+Open the staff desk and choose **Practice 67** to test the camera without a player.
+For a scored turn, choose **67 Challenge**, start the next guest, then select
+**Play 67 Challenge**. Allow camera access over HTTPS or localhost. The three-second
+countdown is followed by nine seconds of alternating raises, with a limit of 24
+per rolling second. The camera model runs in this browser. Video stays on the device.
+**Save to leaderboard** records the result for the current guest, completes
+the turn and updates the guest’s best score. Closing a practice round or leaving the game
+does not submit a score. Manual entry remains available from 0 to 216.
+
+The bundled Google MediaPipe Tasks Vision and Pose Landmarker Lite assets are
+under public/challenge/vendor with their Apache 2.0 license.
