@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 67 Challenge | Christmas Unwrapped</title>
+<link rel="icon" href="/pixel/hand.png"><link rel="stylesheet" href="globals.css"><link rel="stylesheet" href="pixel.css">
+<style>
+body{min-height:100vh}#game{width:min(760px,94%);margin:auto;padding-bottom:22px}
+header.header{min-height:62px}.brand canvas.firelight{height:38px}
+h1{text-align:center;margin:20px 0 18px;font-size:clamp(16px,4.6vw,35px)}
+.bar,.pair,article{display:flex;align-items:center;justify-content:center;gap:10px}
+.bar{justify-content:space-between;margin:15px 0}
+button{touch-action:manipulation}
+#game button{min-height:42px}
+[aria-pressed=true].secondary{color:var(--gold);border-color:var(--gold);background:#54354f}
+#stage{position:relative;margin:0}video,#overlay{width:100%;display:block;transform:scaleX(-1)}
+#overlay{position:absolute;inset:4px;width:calc(100% - 8px);image-rendering:auto}
+[hidden]{display:none!important}
+article.panel{margin:12px 0;padding:15px 0;text-align:center;gap:0}
+article div{flex:1}article div+div{border-left:2px solid var(--line)}
+output{display:block;font:clamp(18px,4vw,32px) Pixel;color:var(--gold);margin-top:10px;text-shadow:2px 2px #8b4a56}
+#status{text-align:center;font-size:1.12rem;color:var(--ink);font-weight:750}
+#hint,footer{text-align:center;font-size:.93rem;margin:4px auto 14px}
+#actions button{flex:1;font:clamp(10px,1.7vw,13px)/1.5 Pixel;min-height:54px;text-transform:uppercase}
+footer{color:var(--sub);margin-top:18px}
+#hands{position:relative;display:flex;justify-content:center;gap:16%;align-items:center;height:clamp(135px,27vw,210px);background:#241731;clip-path:var(--cut)}
+#hands button{display:grid;gap:8px;background:none;border:none;color:var(--gold);font:18px Pixel;transition:transform .1s}
+#hands img{width:74px}#seven img{scale:-1 1}#hands .up{transform:translateY(-23%)}#hands .down{transform:translateY(23%)}
+#stage.live{max-width:min(100%,85vh);margin:auto}
+#stage.live video{aspect-ratio:16/9;object-fit:fill;clip-path:var(--cut)}
+@media(max-width:540px){.bar{flex-wrap:wrap;justify-content:center}.brand{font-size:.85rem}header .eyebrow{font-size:.6rem}#actions{flex-direction:column}#actions button{width:100%}.pair{gap:6px}}
+body:has(.live) h1,body:has(.live) header.header{display:none}body:has(.live) #game{padding-top:10px}#stage.live{max-width:min(100%,82vh)}@media(max-height:760px){body:has(.live) .bar{display:none}body:has(.live) article.panel{padding:8px 0}}
+#stage{position:relative}
+#count{position:absolute;inset:0;display:grid;place-items:center;background:#1b122465;font:clamp(52px,10vw,92px) Pixel;color:var(--gold);text-shadow:4px 4px #703849;pointer-events:none}
+#result{width:min(440px,92%);margin:auto;text-align:center;padding:32px 18px;background:#34213f;color:var(--ink);border:4px solid #bb8295;clip-path:var(--cut)}
+#result::backdrop{background:#120b1de6}
+#result h2{font:17px Pixel;color:var(--ink);margin:18px 0}
+#total{font:clamp(48px,12vw,86px) Pixel;text-shadow:4px 5px #8b4a56;margin:26px 0}
+#result button{min-height:48px}
+#result .pair{flex-wrap:wrap}#use{width:100%}
+</style></head>
+<body><div id="game"><header class="header"><div class="brand"><canvas width="38" height="58" id="logo" class="firelight"></canvas>Christmas Unwrapped</div><span class="eyebrow">ISAIAH 9:6–7</span></header>
+<h1>The 67 Challenge</h1>
+<div id="stage" class="winter-frame">
+<canvas class="winter-scene" id="scene" width="360" height="116"></canvas>
+<video hidden muted playsinline></video><canvas id="overlay" hidden width="960" height="540"></canvas>
+<div id="hands" hidden><button id="six"><img src="/pixel/hand.png" alt="">6</button><button id="seven"><img src="/pixel/hand.png" alt="">7</button></div><div id="count" hidden></div></div>
+<article class="panel"><div><span class="eyebrow">SCORE</span><output id="score">0</output></div><div><span class="eyebrow">TIME LEFT</span><output id="time">9.0</output></div><div><span class="eyebrow">RAISES / SEC</span><output id="speed">0.0</output></div></article>
+<p id="status" role="status"></p><p id="hint"></p>
+<div id="actions" class="pair"><button class="primary gold-button" id="start">Start camera</button><button class="secondary" id="keys">Keyboard mode</button></div>
+<footer>Camera processing stays on this laptop. No video is saved or uploaded.</footer></div>
+<dialog id="result" aria-labelledby="label" aria-describedby="total"><img src="/pixel/star.png" width="52" alt=""><h2 id="label">TOTAL SCORE</h2><output id="total"></output><div class="pair"><button hidden class="primary gold-button" id="use">Save to leaderboard</button><button class="secondary" id="again">Play again</button><button class="secondary" id="menu">Main menu</button></div></dialog>
+<script type="module" src="game.js?v=12"></script></body></html>
